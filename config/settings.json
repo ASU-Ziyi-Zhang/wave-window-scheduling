@@ -1,0 +1,31 @@
+{
+ "scheduling": {
+  "spacing_weight": {"value": 0.2, "unit": "m/s^2", "meaning": "weight of the spacing in the cost: using the whole spacing band costs as much as accelerating at this rate"},
+  "actuation_lag": {"value": 0.275, "unit": "s", "meaning": "tau in the jerk weight tau^2/2"},
+  "revision_cost": {"value": 0.3, "unit": "-", "meaning": "cost of changing a plan that has been announced"},
+  "commit_margin": {"value": 0.02, "unit": "-", "meaning": "a plan must be at least this much cheaper than the base controller"},
+  "abandon_margin": {"value": 0.01, "unit": "-", "meaning": "a plan is given up only if the base controller is at least this much cheaper"},
+  "review_interval": {"value": 0.5, "unit": "s", "meaning": "time between two reviews of the schedule"},
+  "recognition_time": {"value": 5, "unit": "s", "meaning": "how long the new speed must be in view before it is taken as the end of the change"},
+  "preview": {"value": 30, "unit": "s", "meaning": "how far ahead the CAV knows the vehicle in front"},
+  "smallest_change": {"value": 2, "unit": "m/s", "meaning": "smallest change of speed worth a plan"},
+  "latest_start": {"value": 0.1, "unit": "-", "meaning": "a plan starts before the vehicle ahead has made this part of its change"},
+  "handover_jerk": {"value": 1, "unit": "m/s^3", "meaning": "jerk limit when a plan starts or ends"},
+  "announcement_delay": {"value": 0.1, "unit": "s", "meaning": "time for an announced plan to reach the CAV behind"}
+ },
+ "vehicle": {
+  "acceleration_min": {"value": -3.5, "unit": "m/s^2", "meaning": "limit"},
+  "acceleration_max": {"value": 2.0, "unit": "m/s^2", "meaning": "limit"},
+  "jerk_max": {"value": 5.0, "unit": "m/s^3", "meaning": "limit"},
+  "gap_min": {"value": 2.0, "unit": "m", "meaning": "smallest gap kept by the safety filter"},
+  "effective_length": {"value": 4.5, "unit": "m", "meaning": "vehicle length"}
+ },
+ "base_controllers": {
+  "acc_spacing_gain": {"value": 0.5, "unit": "1/s^2", "meaning": "ACC"},
+  "acc_speed_gain": {"value": 1.8, "unit": "1/s", "meaning": "ACC"},
+  "cacc_gains": {"value": [0.2, 0.7], "unit": "-", "meaning": "CACC of Ploeg et al. (2011) on the r-Safety spacing"},
+  "cacc_delay": {"value": 0.1, "unit": "s", "meaning": "communication delay"},
+  "mpc_horizon": {"value": 16, "unit": "s", "meaning": "MPC; its weights are in mpc_weights.json"},
+  "mpc_step": {"value": 1, "unit": "s", "meaning": "prediction step of the MPC"}
+ }
+}

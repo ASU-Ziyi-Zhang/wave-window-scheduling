@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+results/
+*.png
+!docs/*.png
+# recorded or generated data; only the sample of I-24 heads is part of the repository
+data/*
+!data/i24/
+data/i24/*
+!data/i24/README.md
+!data/i24/*.py
+!data/i24/sample_heads.csv

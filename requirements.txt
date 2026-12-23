@@ -1,0 +1,5 @@
+# tested with Python 3.12; needed for the scripts in tuning/ and data/i24/ only
+numpy==2.5.2
+pandas==3.0.5
+scipy==1.18.1
+osqp==1.1.3
